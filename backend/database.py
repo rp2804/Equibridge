@@ -14,15 +14,15 @@ except ImportError:
 # Override by setting MONGO_URI in backend/.env
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 
-print(f"🔌 Connecting to MongoDB: {MONGO_URI[:40]}...")
+print(f"[INFO] Connecting to MongoDB: {MONGO_URI[:40]}...")
 client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
 
 # Test connection
 try:
     client.admin.command("ping")
-    print("✅ MongoDB connected successfully!")
+    print("[SUCCESS] MongoDB connected successfully!")
 except Exception as e:
-    print(f"❌ MongoDB connection failed: {e}")
+    print(f"[ERROR] MongoDB connection failed: {e}")
     print("   Make sure MongoDB is running: mongod --dbpath C:\\data\\db")
 
 db = client["equibridge"]
@@ -47,4 +47,4 @@ def create_indexes():
         disability_users_col.create_index("user_email", unique=True)
         organizations_col.create_index([("field", 1), ("name", 1)])
     except Exception as e:
-        print(f"⚠️  Index creation warning: {e}")
+        print(f"[WARNING] Index creation warning: {e}")

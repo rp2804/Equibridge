@@ -244,23 +244,23 @@ def seed():
         for org in ORGS:
             org["created_at"] = datetime.utcnow()
         organizations_col.insert_many(ORGS)
-        print(f"✅ Seeded {len(ORGS)} organizations with roadmaps")
+        print(f"[SUCCESS] Seeded {len(ORGS)} organizations with roadmaps")
 
     if work_listings_col.count_documents({}) == 0:
         for w in WORK_LISTINGS:
             w["created_at"] = datetime.utcnow()
             w["accepted_by"] = None
         work_listings_col.insert_many(WORK_LISTINGS)
-        print(f"✅ Seeded {len(WORK_LISTINGS)} work listings")
+        print(f"[SUCCESS] Seeded {len(WORK_LISTINGS)} work listings")
 
     if disability_jobs_col.count_documents({}) == 0:
         for j in DISABILITY_JOBS:
             j["created_at"] = datetime.utcnow()
             j["accepted_by"] = None
         disability_jobs_col.insert_many(DISABILITY_JOBS)
-        print(f"✅ Seeded {len(DISABILITY_JOBS)} disability jobs")
+        print(f"[SUCCESS] Seeded {len(DISABILITY_JOBS)} disability jobs")
 
-    print("🌱 MongoDB seeded successfully!")
+    print("[SUCCESS] MongoDB seeded successfully!")
 
 
 if __name__ == "__main__":
